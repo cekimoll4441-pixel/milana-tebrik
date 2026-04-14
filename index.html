@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milana üçün 17 Yaş Təbriki</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0; padding: 0; width: 100%; min-height: 100%;
+            font-family: 'Poppins', sans-serif; background: #fff5f8;
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Giriş Pərdəsi */
+        .curtain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #ffc0cb, #ffb6c1); z-index: 100;
+            transition: transform 1.5s cubic-bezier(0.7, 0, 0.3, 1);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .curtain-text { font-family: 'Dancing Script', cursive; font-size: 4.5rem; color: #c71585; margin-bottom: 20px; }
+        .start-btn { padding: 15px 45px; font-size: 1.2rem; background: white; color: #c71585; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .open-curtain { transform: translateY(-100%); }
+
+        /* Əsas Səhifə */
+        .main-container { text-align: center; animation: fadeIn 2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .profile-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: #c71585; margin-bottom: 10px;
+        }
+        .sub-text { color: #db7093; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 30px; }
+
+        .letter-icon {
+            font-size: 80px; cursor: pointer; transition: 0.4s;
+            display: inline-block; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+        .letter-icon:hover { transform: scale(1.2) rotate(5deg); }
+
+        /* Məktub Modalı */
+        .overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 245, 248, 0.98); z-index: 200;
+            overflow-y: auto; padding: 40px 20px;
+        }
+
+        .full-letter {
+            max-width: 700px; margin: 0 auto; background: white;
+            padding: 50px; border-radius: 30px; border: 1px solid #ffd1dc;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .full-letter h1 { font-family: 'Dancing Script', cursive; color: #c71585; border-bottom: 2px solid #fff0f5; padding-bottom: 15px; }
+        .full-letter p { line-height: 2; color: #444; font-size: 1.15rem; text-align: justify; white-space: pre-line; }
+        
+        .age-badge {
+            display: inline-block; background: #ff69b4; color: white;
+            padding: 5px 15px; border-radius: 20px; font-size: 1rem; margin-bottom: 15px;
+        }
+
+        .close-btn {
+            display: block; width: 150px; margin: 30px auto 0;
+            padding: 12px; text-align: center; background: #ff69b4;
+            color: white; border-radius: 10px; cursor: pointer; font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="curtain" id="curtain">
+    <div class="curtain-text">Milana 🌸</div>
+    <button class="start-btn" onclick="openCurtain()">Məktubu Aç ✨</button>
+</div>
+
+<div class="main-container">
+    <div class="profile-name">Milana</div>
+    <div class="sub-text">15 APREL 2009 — 2026</div>
+    <div class="letter-icon" onclick="showLetter()">✉️</div>
+    <p style="color: #c71585; font-size: 0.9rem;">(Oxumaq üçün məktubun üzərinə toxun)</p>
+</div>
+
+<div class="overlay" id="letterOverlay">
+    <div class="full-letter">
+        <div class="age-badge">Xoş gəldin, 17 yaş! 🎂</div>
+        <h1>Əziz Milana... ✨</h1>
+        <p>
+            Bu gün təqvim 15 aprel 2026-cı ili göstərir. Bu o deməkdir ki, sənin 2009-cu ildə başlayan həyat yolunun ən gözəl dayanacaqlarından birinə — **17 yaşına** qədəm qoymusan! Hazırlıq yoldaşın olaraq səni bu xüsusi gün münasibətilə ürəkdən təbrik edirəm.
+
+            17 yaş gəncliyin ən enerjili, xəyalların isə ən real olduğu yaşdır. Artıq uşaqlıq illərini arxada qoyub, müstəqil gələcəyə doğru böyük bir addım atırsan. 11-ci sinif şagirdi kimi qarşındakı o çətin, amma şərəfli yolda sənə tükənməz uğurlar arzulayıram. Sənin zəkan və əzmin mütləq səni hədəflərinə çatdıracaq.
+
+            Heç vaxt unutma ki, atan **İlkin müəllimin** sənin üzərində çəkdiyi əziyyətlər və sənə olan inamı sənin ən böyük gücündür. Bu il qazanacağın tələbə adı həm sənin 17 illik zəhmətinin bəhrəsi, həm də valideynlərinin başını uca edəcək ən gözəl ad günü hədiyyəsi olacaq. İnşallah xəyalındakı universitetin qapıları sənin üzünə taybatay açılar.
+
+            Yeni yaşında sənə can sağlığı, bitib-tükənməyən xoşbəxtlik və hər günündə yeni bir uğur arzulayıram. Yolun hər zaman işıqlı, uğurların isə 17 yaşın kimi təravətli olsun.
+
+            Ad günün mübarək, Milana! 🌸🎂✨
+        </p>
+        <div class="close-btn" onclick="hideLetter()">Bağla</div>
+    </div>
+</div>
+
+<script>
+    function openCurtain() {
+        document.getElementById('curtain').classList.add('open-curtain');
+        setTimeout(() => {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#ffffff']
+            });
+        }, 500);
+    }
+
+    function showLetter() {
+        document.getElementById('letterOverlay').style.display = 'block';
+        window.scrollTo(0,0);
+    }
+
+    function hideLetter() {
+        document.getElementById('letterOverlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
